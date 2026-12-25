@@ -31,7 +31,7 @@ namespace CurrencyConverter.Services
 
         public List<Tuple<string, string>> GetFavorites()
         {
-            return favorites;
+            return new List<Tuple<string, string>>(favorites);
         }
     }
 }

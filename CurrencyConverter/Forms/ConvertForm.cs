@@ -232,8 +232,8 @@ namespace CurrencyConverter.Forms
 
             try
             {
-                CurrencyConverterService converter =
-                    new CurrencyConverterService();
+                CurrencyServiceBase converter =
+                  new CurrencyConverterService();
 
                 decimal result = converter.ConvertCurrency(
                     amount,

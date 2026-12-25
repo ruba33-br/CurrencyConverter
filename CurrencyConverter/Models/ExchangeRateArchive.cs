@@ -19,7 +19,7 @@ namespace CurrencyConverter.Models
 
         public SortedList<string, ExchangeRateData> GetAllRates()
         {
-            return archive;
+            return new SortedList<string, ExchangeRateData>(archive);
         }
     }
 }

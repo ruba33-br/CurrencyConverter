@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             lblRatesTitle = new Label();
-            dtpRatesDate = new DateTimePicker();
             label1 = new Label();
             dgvRates = new DataGridView();
             btnImportJson = new Button();
             lblCurrencyCount = new Label();
+            cmbRatesDate = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvRates).BeginInit();
             SuspendLayout();
             // 
@@ -47,16 +47,6 @@
             lblRatesTitle.Size = new Size(220, 46);
             lblRatesTitle.TabIndex = 0;
             lblRatesTitle.Text = "أسعار العملات";
-            // 
-            // dtpRatesDate
-            // 
-            dtpRatesDate.CustomFormat = "yyyy-MM-dd";
-            dtpRatesDate.Format = DateTimePickerFormat.Custom;
-            dtpRatesDate.Location = new Point(82, 81);
-            dtpRatesDate.Name = "dtpRatesDate";
-            dtpRatesDate.Size = new Size(250, 27);
-            dtpRatesDate.TabIndex = 1;
-            dtpRatesDate.ValueChanged += dtpRatesDate_ValueChanged;
             // 
             // label1
             // 
@@ -110,17 +100,26 @@
             lblCurrencyCount.TabIndex = 5;
             lblCurrencyCount.Text = "عدد العملات: 0";
             // 
+            // cmbRatesDate
+            // 
+            cmbRatesDate.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbRatesDate.FormattingEnabled = true;
+            cmbRatesDate.Location = new Point(102, 78);
+            cmbRatesDate.Name = "cmbRatesDate";
+            cmbRatesDate.Size = new Size(181, 28);
+            cmbRatesDate.TabIndex = 6;
+            // 
             // RatesForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(559, 450);
+            Controls.Add(cmbRatesDate);
             Controls.Add(lblCurrencyCount);
             Controls.Add(btnImportJson);
             Controls.Add(dgvRates);
             Controls.Add(label1);
-            Controls.Add(dtpRatesDate);
             Controls.Add(lblRatesTitle);
             Name = "RatesForm";
             RightToLeft = RightToLeft.Yes;
@@ -136,10 +135,10 @@
         #endregion
 
         private Label lblRatesTitle;
-        private DateTimePicker dtpRatesDate;
         private Label label1;
         private DataGridView dgvRates;
         private Button btnImportJson;
         private Label lblCurrencyCount;
+        private ComboBox cmbRatesDate;
     }
 }

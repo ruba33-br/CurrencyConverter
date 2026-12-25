@@ -1,15 +1,11 @@
 ﻿
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using System.Linq;
 using System.Globalization;
 using System.Threading;
 using System.IO;
+using System.Linq;
+using System.Windows.Forms;
 
 using CurrencyConverter.Services;
 using CurrencyConverter.Models;
@@ -28,19 +24,17 @@ namespace CurrencyConverter.Forms
         public RatesForm()
         {
             CultureInfo culture = new CultureInfo("en-US");
-
-            culture.DateTimeFormat.Calendar =
-                new GregorianCalendar();
+            culture.DateTimeFormat.Calendar = new GregorianCalendar();
 
             Thread.CurrentThread.CurrentCulture = culture;
             Thread.CurrentThread.CurrentUICulture = culture;
 
             InitializeComponent();
 
-            dtpRatesDate.RightToLeft = RightToLeft.No;
-            dtpRatesDate.Format = DateTimePickerFormat.Custom;
-            dtpRatesDate.CustomFormat = "yyyy-MM-dd";
-            dtpRatesDate.ShowUpDown = false;
+        
+            // ربط القائمة الجديدة بحدث تغيير التاريخ
+            cmbRatesDate.SelectedIndexChanged +=
+                cmbRatesDate_SelectedIndexChanged;
 
             LoadRates();
         }
@@ -62,6 +56,7 @@ namespace CurrencyConverter.Forms
                 {
                     dgvRates.Rows.Clear();
                     lblCurrencyCount.Text = "عدد العملات: 0";
+                    cmbRatesDate.Items.Clear();
 
                     MessageBox.Show(
                         "لا توجد بيانات أسعار متاحة للعرض.",
@@ -72,7 +67,7 @@ namespace CurrencyConverter.Forms
                     return;
                 }
 
-                UpdateDateRange();
+                UpdateDateComboBox();
 
                 DisplayRates(allRates.Last().Value);
             }
@@ -94,7 +89,6 @@ namespace CurrencyConverter.Forms
             }
         }
 
-       
         private void SetupGrid()
         {
             dgvRates.Columns.Clear();
@@ -121,30 +115,25 @@ namespace CurrencyConverter.Forms
                 .DefaultCellStyle.Format = "F4";
         }
 
-
-        private void UpdateDateRange()
+        private void UpdateDateComboBox()
         {
             var allRates = archive.GetAllRates();
 
-            if (allRates.Count == 0)
-                return;
+            cmbRatesDate.Items.Clear();
 
-            DateTime firstDate = DateTime.ParseExact(
-                allRates.First().Key,
-                "yyyy-MM-dd",
-                CultureInfo.InvariantCulture);
+            foreach (var item in allRates)
+            {
+                cmbRatesDate.Items.Add(item.Key);
+            }
 
-            DateTime latestDate = DateTime.ParseExact(
-                allRates.Last().Key,
-                "yyyy-MM-dd",
-                CultureInfo.InvariantCulture);
-
-            dtpRatesDate.MinDate = firstDate;
-            dtpRatesDate.MaxDate = latestDate;
-            dtpRatesDate.Value = latestDate;
+            if (cmbRatesDate.Items.Count > 0)
+            {
+                // تحديد أحدث تاريخ تلقائيًا
+                cmbRatesDate.SelectedIndex =
+                    cmbRatesDate.Items.Count - 1;
+            }
         }
 
-     
         private void DisplayRates(ExchangeRateData data)
         {
             dgvRates.Rows.Clear();
@@ -218,17 +207,14 @@ namespace CurrencyConverter.Forms
             }
         }
 
-  
-        private void dtpRatesDate_ValueChanged(
+        private void cmbRatesDate_SelectedIndexChanged(
             object sender, EventArgs e)
         {
-            if (isLoading)
+            if (isLoading || cmbRatesDate.SelectedItem == null)
                 return;
 
             string selectedDate =
-                dtpRatesDate.Value.ToString(
-                    "yyyy-MM-dd",
-                    CultureInfo.InvariantCulture);
+                cmbRatesDate.SelectedItem.ToString();
 
             var allRates = archive.GetAllRates();
 
@@ -240,13 +226,6 @@ namespace CurrencyConverter.Forms
             {
                 dgvRates.Rows.Clear();
                 lblCurrencyCount.Text = "عدد العملات: 0";
-
-                MessageBox.Show(
-                    "لا توجد أسعار مسجلة في التاريخ المحدد.\n" +
-                    "يرجى اختيار تاريخ آخر.",
-                    "لا توجد بيانات",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
             }
         }
 
@@ -276,7 +255,6 @@ namespace CurrencyConverter.Forms
                         ExchangeRateData data =
                             jsonService.LoadRateFile(file);
 
-                        
                         if (archive.GetAllRates().ContainsKey(data.Date))
                         {
                             failCount++;
@@ -307,7 +285,7 @@ namespace CurrencyConverter.Forms
 
                     try
                     {
-                        UpdateDateRange();
+                        UpdateDateComboBox();
 
                         var allRates = archive.GetAllRates();
 
@@ -342,6 +320,8 @@ namespace CurrencyConverter.Forms
             }
         }
 
+       
+
         private void dgvRates_CellContentClick(
             object sender, DataGridViewCellEventArgs e)
         {
@@ -352,4 +332,3 @@ namespace CurrencyConverter.Forms
         }
     }
 }
-

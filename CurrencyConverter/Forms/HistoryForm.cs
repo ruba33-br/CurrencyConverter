@@ -18,9 +18,9 @@ namespace CurrencyConverter.Forms
     public partial class HistoryForm : Form
 
     {
-        private Chart chartHistory;
+        private Chart chartHistory = null!;
         private ArchiveManager manager = new ArchiveManager();
-        private ExchangeRateArchive archive;
+        private ExchangeRateArchive archive = null!;
         public HistoryForm()
         {
             InitializeComponent();
@@ -124,7 +124,7 @@ namespace CurrencyConverter.Forms
                 return;
             }
 
-            string currency = cmbHistoryCurrency.SelectedItem.ToString();
+            string currency = cmbHistoryCurrency.SelectedItem.ToString() ?? "";
 
             var selectedRates = archive.GetAllRates().Values
                 .Where(item =>
@@ -179,5 +179,9 @@ namespace CurrencyConverter.Forms
             lblAverage.Text = "المتوسط: " + prices.Average().ToString("0.0000");
         }
 
+        private void dtpStartDate_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

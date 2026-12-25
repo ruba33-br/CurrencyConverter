@@ -46,7 +46,7 @@ namespace CurrencyConverter.Forms
             lblHistoryTitle.AutoSize = true;
             lblHistoryTitle.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblHistoryTitle.ForeColor = Color.Purple;
-            lblHistoryTitle.Location = new Point(56, 9);
+            lblHistoryTitle.Location = new Point(93, 9);
             lblHistoryTitle.Name = "lblHistoryTitle";
             lblHistoryTitle.Size = new Size(427, 46);
             lblHistoryTitle.TabIndex = 0;
@@ -56,7 +56,7 @@ namespace CurrencyConverter.Forms
             // 
             cmbHistoryCurrency.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbHistoryCurrency.FormattingEnabled = true;
-            cmbHistoryCurrency.Location = new Point(421, 72);
+            cmbHistoryCurrency.Location = new Point(433, 72);
             cmbHistoryCurrency.Name = "cmbHistoryCurrency";
             cmbHistoryCurrency.Size = new Size(126, 28);
             cmbHistoryCurrency.TabIndex = 1;
@@ -65,7 +65,7 @@ namespace CurrencyConverter.Forms
             // 
             lblStartDate.AutoSize = true;
             lblStartDate.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblStartDate.Location = new Point(14, 69);
+            lblStartDate.Location = new Point(39, 73);
             lblStartDate.Name = "lblStartDate";
             lblStartDate.Size = new Size(75, 23);
             lblStartDate.TabIndex = 2;
@@ -76,7 +76,7 @@ namespace CurrencyConverter.Forms
             // 
             lblEndDate.AutoSize = true;
             lblEndDate.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEndDate.Location = new Point(16, 109);
+            lblEndDate.Location = new Point(39, 117);
             lblEndDate.Name = "lblEndDate";
             lblEndDate.Size = new Size(73, 23);
             lblEndDate.TabIndex = 3;
@@ -86,16 +86,17 @@ namespace CurrencyConverter.Forms
             // 
             dtpStartDate.CustomFormat = "yyyy-MM-dd";
             dtpStartDate.Format = DateTimePickerFormat.Custom;
-            dtpStartDate.Location = new Point(93, 69);
+            dtpStartDate.Location = new Point(120, 69);
             dtpStartDate.Name = "dtpStartDate";
             dtpStartDate.Size = new Size(250, 27);
             dtpStartDate.TabIndex = 4;
+            dtpStartDate.ValueChanged += dtpStartDate_ValueChanged;
             // 
             // dtpEndDate
             // 
             dtpEndDate.CustomFormat = "yyyy-MM-dd";
             dtpEndDate.Format = DateTimePickerFormat.Custom;
-            dtpEndDate.Location = new Point(93, 109);
+            dtpEndDate.Location = new Point(120, 114);
             dtpEndDate.Name = "dtpEndDate";
             dtpEndDate.Size = new Size(250, 27);
             dtpEndDate.TabIndex = 5;
@@ -105,7 +106,7 @@ namespace CurrencyConverter.Forms
             // 
             lblCurrency.AutoSize = true;
             lblCurrency.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCurrency.Location = new Point(349, 72);
+            lblCurrency.Location = new Point(372, 72);
             lblCurrency.Name = "lblCurrency";
             lblCurrency.Size = new Size(55, 23);
             lblCurrency.TabIndex = 6;
@@ -115,7 +116,7 @@ namespace CurrencyConverter.Forms
             // 
             btnAnalyze.BackColor = Color.Purple;
             btnAnalyze.ForeColor = Color.White;
-            btnAnalyze.Location = new Point(369, 109);
+            btnAnalyze.Location = new Point(381, 109);
             btnAnalyze.Name = "btnAnalyze";
             btnAnalyze.Size = new Size(178, 40);
             btnAnalyze.TabIndex = 7;

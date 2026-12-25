@@ -4,10 +4,10 @@ using System.Text;
 
 namespace CurrencyConverter.Services
 {
-    public class CurrencyConverterService
+    public class CurrencyConverterService : CurrencyServiceBase, ICurrencyConverterService
     {
-        public decimal ConvertCurrency(
-            decimal amount,
+        public override decimal ConvertCurrency(
+             decimal amount,
             decimal sourceRate,
             decimal targetRate)
         {
