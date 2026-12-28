@@ -10,10 +10,8 @@ namespace CurrencyConverter.Forms
 {
     public partial class MainForm : Form
     {
-        
         private Form currentChildForm;
 
-        
         private bool sidebarExpanded = true;
 
         public MainForm()
@@ -21,7 +19,6 @@ namespace CurrencyConverter.Forms
             InitializeComponent();
         }
 
-        
         private void MainForm_Load(object sender, EventArgs e)
         {
             HideHomeLabels();
@@ -32,7 +29,6 @@ namespace CurrencyConverter.Forms
             HideHomeLabels();
         }
 
-        
         private void ShowHomeLabels()
         {
             lblWelcome.Visible = true;
@@ -40,7 +36,6 @@ namespace CurrencyConverter.Forms
             lblchoose.Visible = true;
         }
 
-        
         private void HideHomeLabels()
         {
             lblWelcome.Visible = false;
@@ -48,10 +43,8 @@ namespace CurrencyConverter.Forms
             lblchoose.Visible = false;
         }
 
-        
         private void OpenChildForm(Form childForm)
         {
-            
             if (currentChildForm != null)
             {
                 panelContent.Controls.Remove(currentChildForm);
@@ -62,28 +55,22 @@ namespace CurrencyConverter.Forms
                 currentChildForm = null;
             }
 
-            
             HideHomeLabels();
 
-            
             currentChildForm = childForm;
 
-            
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
 
-            
             panelContent.Controls.Add(childForm);
 
             childForm.BringToFront();
             childForm.Show();
         }
 
-        
         private void ShowHomePage()
         {
-            
             if (currentChildForm != null)
             {
                 panelContent.Controls.Remove(currentChildForm);
@@ -94,7 +81,6 @@ namespace CurrencyConverter.Forms
                 currentChildForm = null;
             }
 
-           
             ShowHomeLabels();
 
             lblWelcome.BringToFront();
@@ -102,7 +88,6 @@ namespace CurrencyConverter.Forms
             lblchoose.BringToFront();
         }
 
-        
         private void btnHome_Click(object sender, EventArgs e)
         {
             ShowHomePage();
@@ -113,7 +98,6 @@ namespace CurrencyConverter.Forms
             ShowHomePage();
         }
 
-       
         private void panelSidebar_Paint(object sender, PaintEventArgs e)
         {
         }
@@ -165,7 +149,6 @@ namespace CurrencyConverter.Forms
             OpenChildForm(new RatesForm());
         }
 
-       
         private void btnConvert_Click(object sender, EventArgs e)
         {
             OpenChildForm(new ConvertForm());
@@ -176,16 +159,13 @@ namespace CurrencyConverter.Forms
             OpenChildForm(new FavoritesForm());
         }
 
-      
         private void btnHistory_Click(object sender, EventArgs e)
         {
             OpenChildForm(new HistoryForm());
         }
 
-        
         private void btnLogout_Click(object sender, EventArgs e)
         {
-           
             if (currentChildForm != null)
             {
                 panelContent.Controls.Remove(currentChildForm);
@@ -196,10 +176,8 @@ namespace CurrencyConverter.Forms
                 currentChildForm = null;
             }
 
-
             ConvertForm.Favorites.GetFavorites().Clear();
 
-            
             Form1 login =
                 Application.OpenForms["Form1"] as Form1;
 
@@ -218,6 +196,7 @@ namespace CurrencyConverter.Forms
 
                 btnMenu.Text = "☰";
 
+                // إخفاء أيقونات وأسماء الأزرار عند الطي
                 btnHome.Text = "";
                 btnRates.Text = "";
                 btnConvert.Text = "";
@@ -225,26 +204,30 @@ namespace CurrencyConverter.Forms
                 btnHistory.Text = "";
                 btnLogout.Text = "";
 
+                // إبقاء عنوان التطبيق ظاهرًا
+                lblAppTitle.Visible = true;
+
                 sidebarExpanded = false;
             }
             else
             {
                 panelSidebar.Width = 220;
 
-                btnMenu.Text = "☰ القائمة";
+                btnMenu.Text = "☰  القائمة";
 
                 lblAppTitle.Visible = true;
 
-                btnHome.Text = "الرئيسية";
-                btnRates.Text = "أسعار العملات";
-                btnConvert.Text = "تحويل العملات";
-                btnFavorites.Text = "المفضلة";
-                btnHistory.Text = "التحليل التاريخي";
-                btnLogout.Text = "تسجيل الخروج";
+                btnHome.Text = "⌂  الرئيسية";
+                btnRates.Text = "≡  أسعار العملات";
+                btnConvert.Text = "⇄  تحويل العملات";
+                btnFavorites.Text = "★  المفضلة";
+                btnHistory.Text = "↗  التحليل التاريخي";
+                btnLogout.Text = "↪  تسجيل الخروج";
 
                 sidebarExpanded = true;
             }
         }
+
         public void OpenFavoritePair()
         {
             OpenChildForm(new ConvertForm());
@@ -253,6 +236,18 @@ namespace CurrencyConverter.Forms
         private void btnHistory_Click_1(object sender, EventArgs e)
         {
             OpenChildForm(new HistoryForm());
+        }
+
+        private void lblWelcome_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void lblmanege_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void lblchoose_Click(object sender, EventArgs e)
+        {
         }
     }
 }

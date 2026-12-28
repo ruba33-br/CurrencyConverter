@@ -50,7 +50,6 @@ namespace CurrencyConverter.Forms
             LoadCurrencies();
         }
 
-       
         private void LoadCurrencies()
         {
             try
@@ -109,7 +108,6 @@ namespace CurrencyConverter.Forms
             }
         }
 
-        
         private void UpdateCurrencyInfo()
         {
             if (latestData == null ||
@@ -131,27 +129,47 @@ namespace CurrencyConverter.Forms
             decimal targetRate =
                 latestData.Rates[targetCurrency];
 
-           
             decimal exchangeRate =
                 targetRate / sourceRate;
 
-            lblLatestDate.Text =
-                "أحدث تاريخ للأسعار: " + latestData.Date;
+            // تحويل أرقام التاريخ إلى أرقام إنجليزية
+            string englishDate = new string(
+                latestData.Date.Select(c =>
+                {
+                    int digit =
+                        CharUnicodeInfo.GetDecimalDigitValue(c);
 
+                    if (digit >= 0 && digit <= 9)
+                    {
+                        return (char)('0' + digit);
+                    }
+
+                    return c;
+                }).ToArray());
+
+            // عرض العبارة بالعربية والتاريخ بالأرقام الإنجليزية
+            lblLatestDate.RightToLeft = RightToLeft.Yes;
+
+            lblLatestDate.Text =
+                "أحدث تاريخ للأسعار: \u200E" +
+                englishDate +
+                "\u200E";
+
+            // عرض سعر الصرف بست خانات عشرية
             lblSourceRate.Text =
-                "سعر الصرف: 1 " + sourceCurrency +
-                " = " + exchangeRate.ToString("N4") +
+                "1 " + sourceCurrency +
+                " = " + exchangeRate.ToString(
+                    "0.000000",
+                    CultureInfo.InvariantCulture) +
                 " " + targetCurrency;
         }
 
-        
         private void txtAmount_TextChanged(
             object sender, EventArgs e)
         {
             CalculateConversion();
         }
 
-        
         private void Currency_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -159,14 +177,12 @@ namespace CurrencyConverter.Forms
             CalculateConversion();
         }
 
-        
         private void btnConvert_Click(
             object sender, EventArgs e)
         {
             CalculateConversion(true);
         }
 
-       
         private void CalculateConversion(bool showMessage = false)
         {
             if (latestData == null ||
@@ -233,7 +249,7 @@ namespace CurrencyConverter.Forms
             try
             {
                 CurrencyServiceBase converter =
-                  new CurrencyConverterService();
+                    new CurrencyConverterService();
 
                 decimal result = converter.ConvertCurrency(
                     amount,
@@ -254,7 +270,6 @@ namespace CurrencyConverter.Forms
             }
         }
 
-       
         private void btnSwap_Click(
             object sender, EventArgs e)
         {
@@ -277,7 +292,6 @@ namespace CurrencyConverter.Forms
             CalculateConversion();
         }
 
-        
         private void btnAddFavorite_Click(
             object sender, EventArgs e)
         {

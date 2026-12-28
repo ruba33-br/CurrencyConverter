@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Threading;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -14,38 +13,38 @@ namespace CurrencyConverter.Forms
 {
     public partial class RatesForm : Form
     {
-        private ArchiveManager manager = new ArchiveManager();
+        private readonly ArchiveManager manager =
+            new ArchiveManager();
 
         private ExchangeRateArchive archive =
             new ExchangeRateArchive();
 
         private bool isLoading = true;
 
+        private static readonly CultureInfo EnglishCulture =
+            CultureInfo.InvariantCulture;
+
         public RatesForm()
         {
-            CultureInfo culture = new CultureInfo("en-US");
-            culture.DateTimeFormat.Calendar = new GregorianCalendar();
-
-            Thread.CurrentThread.CurrentCulture = culture;
-            Thread.CurrentThread.CurrentUICulture = culture;
-
             InitializeComponent();
 
-        
-            // ربط القائمة الجديدة بحدث تغيير التاريخ
             cmbRatesDate.SelectedIndexChanged +=
                 cmbRatesDate_SelectedIndexChanged;
+
+            cmbRatesDate.FormatString = "yyyy-MM-dd";
+            cmbRatesDate.RightToLeft = RightToLeft.No;
 
             LoadRates();
         }
 
         private void LoadRates()
         {
+            isLoading = true;
+
             try
             {
-                isLoading = true;
-
                 manager.LoadAllFiles();
+
                 archive = manager.GetArchive();
 
                 SetupGrid();
@@ -55,15 +54,8 @@ namespace CurrencyConverter.Forms
                 if (allRates.Count == 0)
                 {
                     dgvRates.Rows.Clear();
-                    lblCurrencyCount.Text = "عدد العملات: 0";
                     cmbRatesDate.Items.Clear();
-
-                    MessageBox.Show(
-                        "لا توجد بيانات أسعار متاحة للعرض.",
-                        "تنبيه",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
+                    lblCurrencyCount.Text = "عدد العملات: 0";
                     return;
                 }
 
@@ -98,21 +90,36 @@ namespace CurrencyConverter.Forms
             dgvRates.AllowUserToAddRows = false;
             dgvRates.AllowUserToDeleteRows = false;
             dgvRates.ReadOnly = true;
-
             dgvRates.RowHeadersVisible = false;
+            dgvRates.MultiSelect = false;
+
             dgvRates.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
-            dgvRates.MultiSelect = false;
             dgvRates.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvRates.RightToLeft = RightToLeft.Yes;
 
             dgvRates.Columns.Add("CurrencyCode", "الرمز");
             dgvRates.Columns.Add("CurrencyName", "العملة");
             dgvRates.Columns.Add("ExchangeRate", "لكل دولار");
 
+            foreach (DataGridViewColumn column in dgvRates.Columns)
+            {
+                column.DefaultCellStyle.Alignment =
+                    DataGridViewContentAlignment.MiddleCenter;
+
+                column.HeaderCell.Style.Alignment =
+                    DataGridViewContentAlignment.MiddleCenter;
+            }
+
+            dgvRates.Columns["ExchangeRate"].ValueType =
+                typeof(string);
+
             dgvRates.Columns["ExchangeRate"]
-                .DefaultCellStyle.Format = "F4";
+                .DefaultCellStyle.WrapMode =
+                DataGridViewTriState.False;
         }
 
         private void UpdateDateComboBox()
@@ -128,7 +135,6 @@ namespace CurrencyConverter.Forms
 
             if (cmbRatesDate.Items.Count > 0)
             {
-                // تحديد أحدث تاريخ تلقائيًا
                 cmbRatesDate.SelectedIndex =
                     cmbRatesDate.Items.Count - 1;
             }
@@ -138,79 +144,64 @@ namespace CurrencyConverter.Forms
         {
             dgvRates.Rows.Clear();
 
-            if (data == null || data.Rates == null ||
+            if (data == null ||
+                data.Rates == null ||
                 data.Rates.Count == 0)
             {
                 lblCurrencyCount.Text = "عدد العملات: 0";
-
-                MessageBox.Show(
-                    "لا توجد أسعار مسجلة لهذا التاريخ.",
-                    "تنبيه",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
                 return;
             }
 
             lblCurrencyCount.Text =
-                "عدد العملات: " + data.Rates.Count;
+                "عدد العملات: " +
+                data.Rates.Count.ToString(EnglishCulture);
 
             foreach (var rate in data.Rates)
             {
-                string currencyName = rate.Key;
+                string currencyName =
+                    GetCurrencyName(rate.Key);
 
-                switch (rate.Key)
-                {
-                    case "USD":
-                        currencyName = "الدولار الأمريكي";
-                        break;
-                    case "ILS":
-                        currencyName = "الشيكل الإسرائيلي";
-                        break;
-                    case "EUR":
-                        currencyName = "اليورو";
-                        break;
-                    case "GBP":
-                        currencyName = "الجنيه الإسترليني";
-                        break;
-                    case "JOD":
-                        currencyName = "الدينار الأردني";
-                        break;
-                    case "SAR":
-                        currencyName = "الريال السعودي";
-                        break;
-                    case "AED":
-                        currencyName = "الدرهم الإماراتي";
-                        break;
-                    case "EGP":
-                        currencyName = "الجنيه المصري";
-                        break;
-                    case "TRY":
-                        currencyName = "الليرة التركية";
-                        break;
-                    case "JPY":
-                        currencyName = "الين الياباني";
-                        break;
-                    case "CAD":
-                        currencyName = "الدولار الكندي";
-                        break;
-                    case "CHF":
-                        currencyName = "الفرنك السويسري";
-                        break;
-                }
+                string englishRate =
+                    "\u200E" +
+                    rate.Value.ToString("0.0000", EnglishCulture) +
+                    "\u200E";
 
                 dgvRates.Rows.Add(
                     rate.Key,
                     currencyName,
-                    rate.Value.ToString("F4")
-                );
+                    englishRate);
+            }
+        }
+
+        private string GetCurrencyName(string code)
+        {
+            switch (code)
+            {
+                case "USD": return "الدولار الأمريكي";
+                case "ILS": return "الشيكل الإسرائيلي";
+                case "EUR": return "اليورو";
+                case "GBP": return "الجنيه الإسترليني";
+                case "JOD": return "الدينار الأردني";
+                case "EGP": return "الجنيه المصري";
+                case "SAR": return "الريال السعودي";
+                case "AED": return "الدرهم الإماراتي";
+                case "KWD": return "الدينار الكويتي";
+                case "QAR": return "الريال القطري";
+                case "BHD": return "الدينار البحريني";
+                case "OMR": return "الريال العُماني";
+                case "TRY": return "الليرة التركية";
+                case "JPY": return "الين الياباني";
+                case "CAD": return "الدولار الكندي";
+                case "CHF": return "الفرنك السويسري";
+                default: return code;
             }
         }
 
         private void cmbRatesDate_SelectedIndexChanged(
             object sender, EventArgs e)
         {
-            if (isLoading || cmbRatesDate.SelectedItem == null)
+            if (isLoading ||
+                cmbRatesDate.SelectedItem == null)
                 return;
 
             string selectedDate =
@@ -229,9 +220,11 @@ namespace CurrencyConverter.Forms
             }
         }
 
-        private void btnImportJson_Click(object sender, EventArgs e)
+        private void btnImportJson_Click(
+            object sender, EventArgs e)
         {
-            using (OpenFileDialog openFile = new OpenFileDialog())
+            using (OpenFileDialog openFile =
+                new OpenFileDialog())
             {
                 openFile.Title = "اختيار ملفات أسعار العملات";
                 openFile.Filter = "JSON Files (*.json)|*.json";
@@ -255,6 +248,12 @@ namespace CurrencyConverter.Forms
                         ExchangeRateData data =
                             jsonService.LoadRateFile(file);
 
+                        if (data == null)
+                        {
+                            throw new Exception(
+                                "الملف لا يحتوي على بيانات صحيحة.");
+                        }
+
                         if (archive.GetAllRates().ContainsKey(data.Date))
                         {
                             failCount++;
@@ -275,7 +274,7 @@ namespace CurrencyConverter.Forms
 
                         errors.Add(
                             Path.GetFileName(file) +
-                            ": تعذر قراءة الملف. " + ex.Message);
+                            ": " + ex.Message);
                     }
                 }
 
@@ -320,14 +319,13 @@ namespace CurrencyConverter.Forms
             }
         }
 
-       
-
         private void dgvRates_CellContentClick(
             object sender, DataGridViewCellEventArgs e)
         {
         }
 
-        private void RatesForm_Load(object sender, EventArgs e)
+        private void RatesForm_Load(
+            object sender, EventArgs e)
         {
         }
     }

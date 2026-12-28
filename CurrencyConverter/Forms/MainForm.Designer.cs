@@ -58,7 +58,7 @@
             panelSidebar.Dock = DockStyle.Left;
             panelSidebar.Location = new Point(0, 0);
             panelSidebar.Name = "panelSidebar";
-            panelSidebar.Size = new Size(220, 450);
+            panelSidebar.Size = new Size(218, 450);
             panelSidebar.TabIndex = 0;
             panelSidebar.Paint += panelSidebar_Paint;
             // 
@@ -69,9 +69,9 @@
             btnMenu.FlatStyle = FlatStyle.Flat;
             btnMenu.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMenu.ForeColor = Color.White;
-            btnMenu.Location = new Point(60, 17);
+            btnMenu.Location = new Point(33, 17);
             btnMenu.Name = "btnMenu";
-            btnMenu.Size = new Size(145, 45);
+            btnMenu.Size = new Size(172, 45);
             btnMenu.TabIndex = 8;
             btnMenu.Text = "☰ القائمة";
             btnMenu.UseVisualStyleBackColor = false;
@@ -84,11 +84,11 @@
             btnRates.FlatStyle = FlatStyle.Flat;
             btnRates.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRates.ForeColor = Color.White;
-            btnRates.Location = new Point(60, 127);
+            btnRates.Location = new Point(33, 127);
             btnRates.Name = "btnRates";
-            btnRates.Size = new Size(145, 45);
+            btnRates.Size = new Size(172, 45);
             btnRates.TabIndex = 7;
-            btnRates.Text = "أسعار العملات";
+            btnRates.Text = "≡ أسعار العملات";
             btnRates.UseVisualStyleBackColor = false;
             btnRates.Click += button1_Click;
             // 
@@ -99,11 +99,11 @@
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(60, 348);
+            btnLogout.Location = new Point(33, 348);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(145, 45);
+            btnLogout.Size = new Size(172, 45);
             btnLogout.TabIndex = 6;
-            btnLogout.Text = "تسجيل الخروج";
+            btnLogout.Text = "↪ تسجيل الخروج";
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
             // 
@@ -114,11 +114,11 @@
             btnHistory.FlatStyle = FlatStyle.Flat;
             btnHistory.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnHistory.ForeColor = Color.White;
-            btnHistory.Location = new Point(60, 294);
+            btnHistory.Location = new Point(33, 294);
             btnHistory.Name = "btnHistory";
-            btnHistory.Size = new Size(145, 45);
+            btnHistory.Size = new Size(172, 45);
             btnHistory.TabIndex = 5;
-            btnHistory.Text = "التحليل التاريخي";
+            btnHistory.Text = "↗ التحليل التاريخي";
             btnHistory.UseVisualStyleBackColor = false;
             btnHistory.Click += btnHistory_Click_1;
             // 
@@ -129,11 +129,11 @@
             btnFavorites.FlatStyle = FlatStyle.Flat;
             btnFavorites.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnFavorites.ForeColor = Color.White;
-            btnFavorites.Location = new Point(60, 236);
+            btnFavorites.Location = new Point(33, 236);
             btnFavorites.Name = "btnFavorites";
-            btnFavorites.Size = new Size(145, 45);
+            btnFavorites.Size = new Size(172, 45);
             btnFavorites.TabIndex = 4;
-            btnFavorites.Text = "المفضلة";
+            btnFavorites.Text = "★ المفضلة";
             btnFavorites.UseVisualStyleBackColor = false;
             btnFavorites.Click += btnFavorites_Click;
             // 
@@ -144,11 +144,11 @@
             btnConvert.FlatStyle = FlatStyle.Flat;
             btnConvert.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnConvert.ForeColor = Color.White;
-            btnConvert.Location = new Point(60, 181);
+            btnConvert.Location = new Point(33, 181);
             btnConvert.Name = "btnConvert";
-            btnConvert.Size = new Size(145, 45);
+            btnConvert.Size = new Size(172, 45);
             btnConvert.TabIndex = 3;
-            btnConvert.Text = "تحويل العملات";
+            btnConvert.Text = "⇄ تحويل العملات";
             btnConvert.UseVisualStyleBackColor = false;
             btnConvert.Click += btnConvert_Click;
             // 
@@ -159,11 +159,11 @@
             btnHome.FlatStyle = FlatStyle.Flat;
             btnHome.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnHome.ForeColor = Color.White;
-            btnHome.Location = new Point(60, 73);
+            btnHome.Location = new Point(33, 73);
             btnHome.Name = "btnHome";
-            btnHome.Size = new Size(145, 45);
+            btnHome.Size = new Size(172, 45);
             btnHome.TabIndex = 2;
-            btnHome.Text = "الرئيسية";
+            btnHome.Text = "\t⌂ الرئيسية";
             btnHome.UseVisualStyleBackColor = false;
             btnHome.Click += btnHome_Click_1;
             // 
@@ -187,9 +187,9 @@
             panelContent.Controls.Add(lblWelcome);
             panelContent.Controls.Add(lblAppTitle);
             panelContent.Dock = DockStyle.Left;
-            panelContent.Location = new Point(220, 0);
+            panelContent.Location = new Point(218, 0);
             panelContent.Name = "panelContent";
-            panelContent.Size = new Size(577, 450);
+            panelContent.Size = new Size(581, 450);
             panelContent.TabIndex = 1;
             panelContent.Paint += panelContent_Paint;
             // 
@@ -203,6 +203,7 @@
             lblchoose.Size = new Size(373, 31);
             lblchoose.TabIndex = 3;
             lblchoose.Text = "اختر إحدى الوظائف من القائمة الجانبية";
+            lblchoose.Click += this.lblchoose_Click;
             // 
             // lblmanege
             // 
@@ -214,6 +215,7 @@
             lblmanege.Size = new Size(495, 31);
             lblmanege.TabIndex = 2;
             lblmanege.Text = "إدارة أسعار الصرف وتحويل العملات وتحليلها تاريخياً";
+            lblmanege.Click += this.lblmanege_Click;
             // 
             // lblWelcome
             // 
@@ -225,6 +227,7 @@
             lblWelcome.Size = new Size(400, 38);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "مرحباً بك في نظام تحويل العملات";
+            lblWelcome.Click += lblWelcome_Click;
             // 
             // MainForm
             // 

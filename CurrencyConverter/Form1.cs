@@ -21,12 +21,6 @@ namespace CurrencyConverter
             try
             {
                 manager.LoadAllFiles();
-
-                MessageBox.Show(
-                    "تم تحميل ملفات العملات بنجاح!",
-                    "نجاح",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

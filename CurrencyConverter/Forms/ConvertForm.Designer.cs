@@ -139,7 +139,7 @@
             btnConvert.Name = "btnConvert";
             btnConvert.Size = new Size(156, 40);
             btnConvert.TabIndex = 8;
-            btnConvert.Text = "تحويل العملات";
+            btnConvert.Text = "⇅ تحويل العملات";
             btnConvert.UseVisualStyleBackColor = false;
             // 
             // lblResultTitle
@@ -162,7 +162,7 @@
             btnAddFavorite.Name = "btnAddFavorite";
             btnAddFavorite.Size = new Size(181, 40);
             btnAddFavorite.TabIndex = 11;
-            btnAddFavorite.Text = "إضافة إلى المفضلة ";
+            btnAddFavorite.Text = "\t★ إضافة للمفضلة";
             btnAddFavorite.UseVisualStyleBackColor = false;
             // 
             // lblLatestDate

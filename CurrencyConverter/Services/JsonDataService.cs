@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using CurrencyConverter.Models;
@@ -11,7 +12,6 @@ namespace CurrencyConverter.Services
 {
     public class JsonDataService
     {
-        
         public ExchangeRateData LoadRateFile(string filePath)
         {
             if (!File.Exists(filePath))
@@ -27,13 +27,36 @@ namespace CurrencyConverter.Services
             {
                 jsonObject = JObject.Parse(json);
             }
-            catch
+            catch (JsonReaderException ex)
             {
-                throw new Exception("ملف JSON غير صالح.");
+                throw new Exception("ملف JSON غير صالح: " + ex.Message);
             }
 
-            
-            string dateText = (string)jsonObject["Date"];
+            // قراءة التاريخ سواء كان اسمه date أو Date
+            string dateText =
+                (string)jsonObject.GetValue(
+                    "date",
+                    StringComparison.OrdinalIgnoreCase);
+
+            // تحويل الأرقام العربية إلى إنجليزية
+            if (dateText != null)
+            {
+                dateText = new string(
+                    dateText.Select(c =>
+                    {
+                        int digit =
+                            CharUnicodeInfo.GetDecimalDigitValue(c);
+
+                        if (digit >= 0 && digit <= 9)
+                        {
+                            return (char)('0' + digit);
+                        }
+
+                        return c;
+                    }).ToArray());
+
+                dateText = dateText.Trim();
+            }
 
             DateTime date;
 
@@ -45,18 +68,26 @@ namespace CurrencyConverter.Services
                     DateTimeStyles.None,
                     out date))
             {
-                throw new Exception("تاريخ الملف غير صحيح.");
+                throw new Exception(
+                    "تاريخ الملف غير صحيح. يجب أن يكون بالشكل yyyy-MM-dd.");
             }
 
-
-            string baseCurrency = (string)jsonObject["Base"];
+            // قراءة العملة الأساسية
+            string baseCurrency =
+                (string)jsonObject.GetValue(
+                    "base",
+                    StringComparison.OrdinalIgnoreCase);
 
             if (baseCurrency != "USD")
             {
                 throw new Exception("العملة الأساسية يجب أن تكون USD.");
             }
 
-            JToken ratesToken = jsonObject["Rates"];
+            // قراءة أسعار العملات
+            JToken ratesToken =
+                jsonObject.GetValue(
+                    "rates",
+                    StringComparison.OrdinalIgnoreCase);
 
             if (ratesToken == null ||
                 ratesToken.Type != JTokenType.Object)
@@ -71,7 +102,6 @@ namespace CurrencyConverter.Services
                 throw new Exception("سعر USD غير موجود.");
             }
 
-          
             foreach (var rate in ratesObject.Properties())
             {
                 decimal rateValue;
@@ -89,7 +119,8 @@ namespace CurrencyConverter.Services
                 if (rateValue <= 0)
                 {
                     throw new Exception(
-                        "سعر العملة " + rate.Name + " يجب أن يكون أكبر من صفر.");
+                        "سعر العملة " + rate.Name +
+                        " يجب أن يكون أكبر من صفر.");
                 }
             }
 
@@ -102,14 +133,22 @@ namespace CurrencyConverter.Services
                 throw new Exception("سعر USD يجب أن يساوي 1.");
             }
 
-            
             ExchangeRateData data =
-                jsonObject.ToObject<ExchangeRateData>();
+                new ExchangeRateData();
+
+            // حفظ التاريخ بصيغة إنجليزية موحدة
+            data.Date = date.ToString(
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture);
+
+            data.Base = baseCurrency;
+
+            data.Rates =
+                ratesObject.ToObject<Dictionary<string, decimal>>();
 
             return data;
         }
 
-        
         public void LoadFilesIntoArchive(
             List<string> filePaths,
             ExchangeRateArchive archive)
